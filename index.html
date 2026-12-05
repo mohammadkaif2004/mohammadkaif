@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Kaif Portfolio</title>
+<meta name="description" content="Mohammad Kaif, MEng Mechanical Engineering at Manchester Metropolitan University. CFD, FEA and propulsion portfolio.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal site with a playful retro-computer shell around serious engineering
+   IDEA a white 1990s desktop: every section is an application window with a striped title bar and hard pixel shadow
+   PICTURE the nozzle drawn on a black CRT monitor; the altitude simulator runs on a second CRT
+   COLOUR white desktop and windows, black ink, cyberpunk neon only on screens and accents: magenta #ff1f8e, cyan #00d1e8
+   TYPE VT323 for display, IBM Plex Mono for chrome and labels, IBM Plex Sans for reading
+   LAYOUT menu bar; hero window with name and CRT; windows stacked down the desktop; phone stacks everything in one column */
+:root{color-scheme:light;--bg:#ffffff;--ink:#0c0c10;--mute:#55555f;--rule:#d6d6dc;--win:#ffffff;--soft:#f3f3f5;--mg:#ff1f8e;--cy:#00d1e8;--crt:#07070c;--crt-ink:#d9fbff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(#d4d4da 1px,transparent 1.2px);background-size:16px 16px;color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-weight:400;margin:0;line-height:1;text-wrap:balance}
+h2{font-family:VT323,monospace;font-size:clamp(42px,5.4vw,64px)}
+h3{font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:21px;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",monospace}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(4vw,14px);padding-right:max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+a:focus-visible,input:focus-visible,.strip:focus-visible{outline:3px solid var(--mg);outline-offset:3px}
+/* menu bar */
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--ink);font-family:"IBM Plex Mono",monospace;font-size:14px}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;padding:0 max(4vw,14px)}
+nav b{font-weight:600;padding:9px 12px 9px 0;display:flex;align-items:center;gap:8px}
+nav b i{width:14px;height:14px;background:linear-gradient(135deg,var(--mg) 50%,var(--cy) 50%);display:inline-block;border:1.5px solid var(--ink)}
+nav ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+nav ul a{display:inline-block;padding:9px 10px;text-decoration:none}
+nav ul a:hover{background:var(--ink);color:#fff}
+nav .clock{margin-left:auto;padding:9px 0;white-space:nowrap}
+/* windows */
+.win{background:var(--win);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);margin-bottom:6px}
+.bar{display:flex;align-items:center;gap:10px;height:30px;padding:0 8px;border-bottom:2px solid var(--ink);background:repeating-linear-gradient(180deg,var(--ink) 0 1.5px,#fff 1.5px 4px);background-clip:content-box;padding-block:6px}
+.bar .x{flex:none;width:16px;height:16px;border:2px solid var(--ink);background:#fff;box-shadow:0 0 0 3px #fff}
+.bar span{margin:0 auto;background:#fff;padding:0 10px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80%}
+.bar.hot{background-image:repeating-linear-gradient(180deg,var(--mg) 0 1.5px,#fff 1.5px 4px)}
+.bar.cool{background-image:repeating-linear-gradient(180deg,var(--cy) 0 1.5px,#fff 1.5px 4px)}
+.body{padding:clamp(18px,3vw,36px)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(22px,3.5vw,48px);align-items:stretch}
+.prompt{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--mute);margin-bottom:6px}
+.prompt b{color:var(--mg);font-weight:600}
+.cur{display:inline-block;width:.6em;height:1em;background:var(--ink);vertical-align:-2px;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero h1{font-family:VT323,monospace;font-size:clamp(64px,8.6vw,120px);line-height:.82;letter-spacing:-.01em;text-shadow:3px 0 0 var(--cy),-3px 0 0 var(--mg)}
+.deg{font-size:18px;font-weight:600;margin-top:16px}
+.lede{font-size:clamp(17px,1.6vw,19.5px);margin-top:10px;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:#fff;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14.5px;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn.solid{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--mg)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--cy)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:26px 0 0;border:2px solid var(--ink)}
+.grades div{display:flex;flex-direction:column;padding:8px 10px;border-right:2px solid var(--ink)}
+.grades div:last-child{border-right:0}
+.grades dd{margin:0;font-family:VT323,monospace;font-size:clamp(32px,3.2vw,44px);line-height:1;white-space:nowrap}
+.grades dt{order:2;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--mute);line-height:1.35}
+.grades div:first-child dd{color:var(--mg)}
+.monitor{display:flex;flex-direction:column;gap:12px}
+.screen{position:relative;background:var(--crt);border:2px solid var(--ink);border-radius:14px;padding:18px;box-shadow:inset 0 0 0 6px #1c1c26,inset 0 0 60px rgba(0,209,232,.12);overflow:hidden;flex:1;display:grid;place-items:center;min-height:280px}
+.screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);pointer-events:none}
+.screen img{width:100%;height:auto;filter:hue-rotate(-38deg) saturate(1.4) drop-shadow(0 0 6px rgba(255,31,142,.55))}
+.status-line{font-family:"IBM Plex Mono",monospace;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border:2px solid var(--ink);padding:6px 10px;background:var(--soft)}
+.status-line b{color:var(--mg);font-weight:600}
+/* dissertation */
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px;background:var(--ink);color:#fff;padding:3px 10px;margin-bottom:14px}
+.tag em{font-style:normal;color:var(--cy)}
+.cao{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:24px 0 26px;border:2px solid var(--ink)}
+.cao div{padding:14px 16px;border-right:2px solid var(--ink)}
+.cao div:last-child{border-right:0;background:color-mix(in srgb,var(--mg) 7%,#fff)}
+.cao h3{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600;margin-bottom:6px}
+.cao h3::before{content:"> ";color:var(--mg)}
+.cao p{margin:0}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px}
+.shot{background:#fff;border:2px solid var(--ink);margin:0;display:flex;flex-direction:column}
+.shot img{width:100%;height:100%;object-fit:contain;flex:1;min-height:0}
+.shot figcaption{font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:5px 10px;border-top:2px solid var(--ink);background:var(--soft);color:var(--ink);margin:0}
+.stackcol{display:grid;gap:14px;grid-template-rows:auto auto 1fr}
+.params{border:2px solid var(--ink);padding:8px 14px;background:#fff}
+.params table{width:100%;border-collapse:collapse;font-family:"IBM Plex Mono",monospace;font-size:14px}
+.params td{padding:5px 0;border-bottom:1px dashed var(--rule)}
+.params td:last-child{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.params tr:last-child td{border-bottom:0}
+.finding{margin:20px 0 0;max-width:none;border-left:4px solid var(--cy);padding:4px 0 4px 14px}
+.sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 44px;align-items:start}
+.sub p{color:var(--mute)}
+.fea{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fea figure{margin:0;border:2px solid var(--ink)}
+.fea img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.fea figcaption{font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:5px 10px;border-top:2px solid var(--ink);background:var(--soft);margin:0;color:var(--ink)}
+.nums{margin-top:20px;border:2px solid var(--ink)}
+.nums div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:8px 12px;border-bottom:2px solid var(--ink)}
+.nums div:last-child{border-bottom:0}
+.nums b{font-family:VT323,monospace;font-weight:400;font-size:clamp(32px,3.4vw,42px);line-height:1;min-width:5em;white-space:nowrap}
+.nums b.hot{color:var(--mg)}
+.nums span{font-size:14px;color:var(--mute)}
+/* simulator CRT */
+.stage{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);border:2px solid var(--ink);margin-top:24px;background:#fff}
+.fig{position:relative;min-height:360px;background:var(--crt)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);pointer-events:none}
+.ctrl{border-left:2px solid var(--ink);padding:18px;display:flex;flex-direction:column;gap:14px}
+.ctrl label{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ctrl label output{font-family:VT323,monospace;font-weight:400;font-size:38px;line-height:1;white-space:nowrap;color:var(--mg)}
+input[type=range]{width:100%;height:44px;-webkit-appearance:none;appearance:none;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border:2px solid var(--ink);background:linear-gradient(90deg,var(--cy) var(--p,0%),#fff var(--p,0%))}
+input[type=range]::-moz-range-track{height:6px;border:2px solid var(--ink);background:#fff}
+input[type=range]::-moz-range-progress{height:6px;background:var(--cy)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:28px;background:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);margin-top:-11px;cursor:grab}
+input[type=range]::-moz-range-thumb{width:16px;height:24px;border-radius:0;background:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:grab}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.read div{border:2px solid var(--ink);padding:5px 8px}
+.read dt{font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.3}
+.read dd{margin:0;font-family:VT323,monospace;font-size:29px;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;margin:0;padding:0;list-style:none}
+.key li{display:flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:22px;border-top:3px solid var(--cy)}
+.key i.dash{border-top:2px dashed var(--mg)}
+.note{font-size:13px;margin:0;color:var(--mute)}
+/* projects */
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px 44px;align-items:end;margin-bottom:26px}
+.sec-head p{margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px;grid-auto-flow:dense}
+.card{display:flex;flex-direction:column;border:2px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);transition:box-shadow .12s,transform .12s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--mg)}
+.card .bar{height:26px;padding-block:5px}
+.card .bar .x{width:13px;height:13px}
+.card .bar span{font-size:12.5px}
+.card .pic{background:#fff;border-bottom:2px solid var(--ink);aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:contain}
+.card .pic.cover img{object-fit:cover}
+.card .in{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0 0 4px}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--mute);margin-bottom:10px;line-height:1.45}
+.card p{margin:0 0 10px;font-size:15.5px}
+.card .out{font-weight:500;border-left:3px solid var(--cy);padding-left:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:auto 0 0;padding:6px 0 0}
+.chips li{font-family:"IBM Plex Mono",monospace;font-size:12px;padding:2px 8px;border:1.5px solid var(--ink);background:#fff}
+.status{color:var(--mg);font-weight:600}
+.wide{grid-column:span 2}
+.wide .pic{aspect-ratio:auto;padding:14px}
+.full{grid-column:1/-1}
+.prod .split{display:flex;flex-direction:column;flex:1}
+.prod .pic{aspect-ratio:auto;padding:14px}
+.card .pic.dk{background:#06140f}
+.poster-link{align-self:flex-start;margin-top:12px;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;text-decoration:none;border:2px solid var(--ink);padding:6px 12px;box-shadow:2px 2px 0 var(--cy)}
+.poster-link:hover{background:var(--ink);color:#fff}
+.full .split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);flex:1}
+.full .pic{aspect-ratio:auto;padding:14px;border-bottom:0;border-right:2px solid var(--ink)}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.minis div{border:2px solid var(--ink);padding:4px 8px}
+.minis b{display:block;font-family:VT323,monospace;font-weight:400;font-size:32px;line-height:1.05;white-space:nowrap}
+.minis span{font-size:12.5px;color:var(--mute)}
+/* skills */
+table.sk{width:100%;border-collapse:collapse}
+.sk th,.sk td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px dashed var(--rule);vertical-align:top}
+.sk thead th{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mute);font-weight:500;border-bottom:2px solid var(--ink)}
+.sk td:first-child{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14.5px;width:24%}
+.sk td:first-child::before{content:"■ ";color:var(--cy)}
+.sk tr:nth-child(even) td:first-child::before{color:var(--mg)}
+/* beyond */
+.lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lead article{border:2px solid var(--ink);padding:14px 16px}
+.lead .k{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;background:var(--ink);color:var(--cy);padding:1px 8px}
+.lead h3{margin:8px 0 6px}
+.lead p{margin:0;color:var(--mute)}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.photos figure,.cars figure{margin:0;border:2px solid var(--ink)}
+.photos img{width:100%;aspect-ratio:3/2;object-fit:cover}
+figcaption{font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:5px 10px;border-top:2px solid var(--ink);background:var(--soft);margin:0}
+.crt{background:var(--crt);color:var(--crt-ink);position:relative}
+.crt::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);pointer-events:none}
+.crt h2{color:#fff;text-shadow:2px 0 0 var(--cy),-2px 0 0 var(--mg)}
+.crt p{color:#9fb6bb}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:20px;position:relative;z-index:1}
+.strip figure{flex:0 0 clamp(150px,18vw,215px);scroll-snap-align:start;margin:0;border:1.5px solid #2a2a36}
+.strip img{width:100%;aspect-ratio:9/15;object-fit:cover;background:#000}
+.strip figcaption{background:#111118;color:var(--cy);border-top:1.5px solid #2a2a36}
+.cars{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.cars img{max-height:440px;width:100%;object-fit:cover}
+/* contact terminal */
+.term{font-family:"IBM Plex Mono",monospace;font-size:15px;line-height:1.7}
+.term .line{color:#9fb6bb}
+.term .line b{color:var(--mg);font-weight:600}
+.term h2{font-family:VT323,monospace;font-size:clamp(46px,7vw,84px);margin:10px 0 12px}
+.term p{font-family:"IBM Plex Sans",sans-serif;font-size:18px;color:#cfe9ec;max-width:60ch}
+.links{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative;z-index:1}
+.links li{border:1.5px solid #2a2a36;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.links span{color:#7d9499;font-size:12.5px}
+.links a,.links strong{color:var(--cy);font-weight:600;overflow-wrap:anywhere}
+.links a:hover{color:var(--mg)}
+footer{border-top:2px solid var(--ink);background:#fff;font-family:"IBM Plex Mono",monospace;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px max(4vw,14px)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr)}.ctrl{border-left:0;border-top:2px solid var(--ink)}.read{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){.hero,.sub,.sec-head,.cars,.shots{grid-template-columns:minmax(0,1fr)}.cao{grid-template-columns:minmax(0,1fr)}.cao div{border-right:0;border-bottom:2px solid var(--ink)}.cao div:last-child{border-bottom:0}.lead{grid-template-columns:minmax(0,1fr)}.screen{min-height:0}.full .split{grid-template-columns:minmax(0,1fr)}.full .pic{border-right:0;border-bottom:2px solid var(--ink)}.links{grid-template-columns:minmax(0,1fr)}nav .clock{display:none}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.wide{grid-column:auto}.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.grades div:nth-child(2){border-right:0}.grades div:nth-child(-n+2){border-bottom:2px solid var(--ink)}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:250px}.fea{grid-template-columns:minmax(0,1fr)}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.photos figure:first-child{grid-column:span 2}.sk thead{display:none}.sk tr{display:grid;padding-block:10px;border-bottom:1px dashed var(--rule)}.sk td{border:0;padding:2px 0;width:auto!important}.win{box-shadow:4px 4px 0 var(--ink)}nav ul a{padding:8px 7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{animation:none}.btn,.card{transition:none}}
+/* deep space window */
+.space-win{background:#05050a;box-shadow:6px 6px 0 var(--mg)}
+.space-bar{background-image:repeating-linear-gradient(180deg,var(--cy) 0 1.5px,#05050a 1.5px 4px);background-color:#05050a;border-bottom-color:var(--cy)}
+.space-bar span{background:#05050a;color:var(--cy)}
+.space-bar .x{background:#05050a;border-color:var(--cy);box-shadow:0 0 0 3px #05050a}
+.space{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 85% 10%,rgba(255,31,142,.16),transparent 70%),radial-gradient(ellipse 60% 50% at 0% 100%,rgba(0,209,232,.13),transparent 70%),#05050a;color:#d9fbff;padding-bottom:clamp(60px,8vw,110px)}
+.space::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);pointer-events:none;z-index:3}
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.horizon{position:absolute;left:-20%;right:-20%;bottom:0;height:180px;z-index:0;background-image:linear-gradient(var(--mg) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--mg) 1.5px,transparent 1.5px);background-size:48px 32px;transform:perspective(260px) rotateX(62deg);transform-origin:bottom;opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);animation:grid 3s linear infinite}
+@keyframes grid{to{background-position:0 32px}}
+.planet{position:absolute;right:clamp(-40px,2vw,40px);top:clamp(10px,3vw,40px);width:clamp(150px,22vw,260px);height:auto;z-index:1;filter:drop-shadow(0 0 14px rgba(255,31,142,.5))}
+.space-in{position:relative;z-index:2}
+.space .line{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#7d9499}
+.space .line b{color:var(--mg);font-weight:600}
+.space h2{color:#fff;font-size:clamp(50px,7vw,92px);line-height:.9;margin:12px 0 14px;max-width:11ch;text-shadow:3px 0 0 var(--cy),-3px 0 0 var(--mg),0 0 24px rgba(0,209,232,.35)}
+.sp-lede{font-size:18px;color:#bcd3d7;max-width:52ch}
+.sp-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.sp-cards article{border:1.5px solid var(--cy);background:rgba(5,5,10,.72);padding:14px 16px;box-shadow:0 0 0 1px rgba(0,209,232,.15),0 0 18px rgba(0,209,232,.15)}
+.sp-cards article:nth-child(2){border-color:var(--mg);box-shadow:0 0 18px rgba(255,31,142,.18)}
+.sp-cards .k{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;background:var(--cy);color:#05050a;padding:1px 8px}
+.sp-cards article:nth-child(2) .k{background:var(--mg)}
+.sp-cards h3{color:#fff;margin:8px 0 6px}
+.sp-cards p{margin:0;color:#9fb6bb}
+.sp-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.sp-photos figure{margin:0;border:1.5px solid #2a2a40;background:#05050a}
+.sp-photos img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.sp-photos figcaption,.space .strip figcaption{background:#0b0b14;color:var(--cy);border-top:1.5px solid #2a2a40}
+.sp-h{font-family:VT323,monospace;font-weight:400;font-size:clamp(34px,4vw,48px);color:#fff;margin:34px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.sp-h span{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mg)}
+.space .strip figure{border:1.5px solid #2a2a40;transition:border-color .15s,box-shadow .15s}
+.space .strip figure:hover{border-color:var(--cy);box-shadow:0 0 16px rgba(0,209,232,.4)}
+@media(max-width:800px){.sp-cards{grid-template-columns:minmax(0,1fr)}.planet{opacity:.55;right:-50px}}
+@media(max-width:600px){.sp-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-photos figure:first-child{grid-column:span 2}.lead{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.horizon{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><i></i>KAIF.SYS</b><ul><li><a href="#dissertation">Dissertation</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#beyond">Beyond</a></li><li><a href="#contact">Contact</a></li></ul><span class="clock" id="clock">Manchester</span></div></nav>
+
+<header class="band"><div class="wrap win">
+  <div class="bar"><i class="x"></i><span>about_me.txt</span></div>
+  <div class="body hero">
+    <div>
+      <div class="prompt">C:\KAIF&gt; <b>run</b> portfolio.exe<i class="cur"></i></div>
+      <h1>Mohammad Kaif</h1>
+      <p class="deg">MEng Mechanical Engineering, Manchester Metropolitan University</p>
+      <p class="lede">Simulation-led, hands-on by instinct. I focus on CFD, FEA and propulsion, and use simulation, increasingly with AI, to make existing designs smarter.</p>
+      <div class="btns"><a class="btn solid" href="#dissertation">See my dissertation</a><a class="btn" href="mailto:kaifasghar759@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/mohammad-k4if">LinkedIn</a></div>
+      <dl class="grades">
+        <div><dt>Class honours, predicted</dt><dd>First</dd></div>
+        <div><dt>Year 1 average, 2023/24</dt><dd>87.8%</dd></div>
+        <div><dt>Year 2 average, 2024/25</dt><dd>81.6%</dd></div>
+        <div><dt>Year 3 average, 2025/26</dt><dd>79.3%</dd></div>
+      </dl>
+    </div>
+    <div class="monitor">
+      <div class="screen"><img src="img/nozzle-line.png" alt="Line drawing of a rocket nozzle contour, converging to a throat and expanding into a bell" width="1000" height="727"></div>
+      <div class="status-line"><span>Graduating <b>2027</b></span><span>Working towards CEng</span></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="dissertation"><div class="wrap win">
+  <div class="bar hot"><i class="x"></i><span>01_dissertation.exe</span></div>
+  <div class="body">
+    <span class="tag">01 <em>//</em> Individual project, dissertation</span>
+    <h2>Rocket nozzle optimisation across altitude</h2>
+    <div class="cao">
+      <div><h3>Challenge</h3><p>No single nozzle geometry performs best at every altitude. I compared five LOX/RP-1 nozzles from sea level to 50 km.</p></div>
+      <div><h3>Approach</h3><p>A 1D isentropic MATLAB model, 35 ANSYS Fluent CFD cases, then Fusion 360 thermal-structural FEA in Inconel 718.</p></div>
+      <div><h3>Outcome</h3><p>Recommended the Rao Bell 80% for a first stage; the 1D model held within 4–6% of CFD as an upper bound.</p></div>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="img/bell-cad.jpg" alt="Rendered CAD model of the bell nozzle" width="823" height="597"><figcaption>bell_nozzle.f3d · CAD model</figcaption></figure>
+      <div class="stackcol">
+        <figure class="shot"><img src="img/mach-contour.jpg" alt="Mach number contour through the nozzle from ANSYS Fluent" width="777" height="212"><figcaption>Mach number contour, ANSYS Fluent (Mach 0 to 4.2)</figcaption></figure>
+        <figure class="shot"><img src="img/rao-variants.jpg" alt="Rao bell nozzles at 60, 80 and 90 percent length" width="777" height="202"><figcaption>Rao Bell 60%, 80% and 90% geometries</figcaption></figure>
+        <div class="params"><table><tbody>
+          <tr><td>Propellant</td><td>LOX / RP-1</td></tr>
+          <tr><td>Mixture ratio (O/F)</td><td>2.30</td></tr>
+          <tr><td>Chamber pressure</td><td>7 MPa</td></tr>
+          <tr><td>Chamber temperature</td><td>3545 K</td></tr>
+          <tr><td>Area ratio</td><td>8.59</td></tr>
+          <tr><td>Exit Mach number</td><td>3.23</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+    <p class="finding"><b>Finding:</b> Rao Bell nozzles beat conical designs of the same length thanks to lower flow divergence at the exit. Rao Bell 80% gives the best balance of length and thrust efficiency across the five geometries (conical 15° and 20°, Rao Bell 60%, 80% and 90%).</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap win">
+  <div class="bar"><i class="x"></i><span>thermal_structural_fea.log</span></div>
+  <div class="body sub">
+    <div><h2>Thermal-structural FEA</h2><p style="margin-top:12px">The nozzle wall was checked in Fusion 360 under combined thermal and pressure loads, in Inconel 718. The result shows why real engines cool their nozzles.</p>
+      <div class="nums">
+        <div><b class="hot">20,486 MPa</b><span>Peak stress, at the throat and chamber</span></div>
+        <div><b>772 MPa</b><span>Yield strength of Inconel 718</span></div>
+        <div><b class="hot">0.038</b><span>Minimum safety factor: active regenerative cooling is essential</span></div>
+      </div>
+    </div>
+    <div class="fea">
+      <figure><img src="img/fea-stress.jpg" alt="Von Mises stress plot of the nozzle" width="728" height="472"><figcaption>Von Mises stress, Fusion 360</figcaption></figure>
+      <figure><img src="img/fea-sf.jpg" alt="Safety factor distribution over the nozzle" width="708" height="472"><figcaption>Safety factor distribution</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="finding"><div class="wrap win">
+  <div class="bar cool"><i class="x"></i><span>altitude_sim.exe</span></div>
+  <div class="body">
+    <div class="sec-head"><h2>Geometry matters most in the first 30 km</h2><p>Above 30 km all five nozzles converge to similar specific impulse. That points to my next step: a variable-geometry bell that moves from the 60% to the 80% to the 90% profile as the vehicle climbs. Drag the altitude to see how far a fixed nozzle drifts from ideal.</p></div>
+    <div class="stage">
+      <div class="fig" role="img" aria-label="Nozzle cross-section whose ideal exit widens with altitude, compared with the fixed design"><svg id="noz"></svg></div>
+      <div class="ctrl">
+        <label for="alt">Altitude <output id="altOut">0 km</output></label>
+        <input id="alt" type="range" min="0" max="30" step="0.5" value="0" aria-describedby="altHelp">
+        <dl class="read">
+          <div><dt>Ambient pressure</dt><dd id="rPa">–</dd></div>
+          <div><dt>Ideal area ratio</dt><dd id="rAr">–</dd></div>
+          <div><dt>Ideal exit Mach</dt><dd id="rMe">–</dd></div>
+          <div><dt>Fixed exit / ambient</dt><dd id="rSt">–</dd></div>
+        </dl>
+        <ul class="key"><li><i></i>Ideal wall at this altitude</li><li><i class="dash"></i>Fixed design, area ratio 8.59</li></ul>
+        <p class="note" id="altHelp">Ideal-expansion sketch using the study's 7 MPa chamber, γ ≈ 1.22 and the ISA atmosphere. Contours are illustrative, not Rao profiles.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap win">
+  <div class="bar"><i class="x"></i><span>C:\PROJECTS\</span></div>
+  <div class="body">
+  <div class="sec-head"><h2>Selected projects</h2><p>Design, simulation and analysis work from four years of the MEng, from aerospace structures to production lines.</p></div>
+  <div class="grid">
+    <article class="card"><div class="bar"><i class="x"></i><span>02_wing_rib</span></div><div class="pic"><img src="img/rib-sandwich.jpg" alt="Sketch of a sandwich wing rib with recycled carbon-fibre core and virgin skin"></div><div class="in"><h3>Recycled carbon-fibre wing rib</h3><p class="meta">Project Design and Implementation · with Umair Khan</p><p>Wing ribs in 7075-T6 aluminium and virgin CFRP carry high embodied energy. We developed two concepts: rCFRP panels bolted to a 7075-T6 frame, and a sandwich rib with an rCFRP core under a virgin CFRP skin.</p><p class="out">The sandwich rib takes 60–70% of its mass from recycled fibre, backed by Minitab analysis and a PERT and Gantt plan.</p><ul class="chips"><li>rCFRP</li><li>Minitab</li><li>ProjectLibre</li><li>Sustainability</li></ul></div></article>
+    <article class="card"><div class="bar"><i class="x"></i><span>03_roundabout_drive</span></div><div class="pic"><img src="img/roundabout-ga.jpg" alt="General arrangement drawing of the roundabout column and drive"></div><div class="in"><h3>Playground roundabout bearing and drive</h3><p class="meta">Engineering Design</p><p>Redesigned the missing column of a 1950s, 2 m, 180 kg roundabout to fit a 280 mm tube and drive a 100 rpm generator, through load cases, shaft stress, SKF bearing reactions and L10 life, a static safety check and an LCA.</p><p class="out">A 10:1 internal ring gear drives the generator, and bearing lives and stresses beat service limits.</p><ul class="chips"><li>Bearing selection</li><li>Gear design</li><li>GA drawings</li><li>LCA</li></ul></div></article>
+    <article class="card"><div class="bar"><i class="x"></i><span>04_meat_cutter</span></div><div class="pic"><img src="img/meat-cutter.jpg" alt="CAD assembly of the hand-powered meat cutter showing gear system and flywheel"></div><div class="in"><h3>Hand-powered meat cutter</h3><p class="meta">Mechanical Engineering Design · team of four</p><p>A cutter that needs no electricity, turning slow manual input into a fast-spinning blade. House of Quality for customer needs, Ashby charts for materials, and a 40:1 gear train split into 5:1, 4:1 and 2:1 stages.</p><p class="out">Drive shaft sized with maximum shear stress theory to 20 mm diameter, with full CAD and part drawings.</p><ul class="chips"><li>House of Quality</li><li>Gear trains</li><li>Material selection</li><li>CAD</li></ul></div></article>
+    <article class="card"><div class="bar"><i class="x"></i><span>05_greywater</span></div><div class="pic cover"><img src="img/greywater-tank.jpg" alt="CAD render of the greywater treatment tank enclosure"></div><div class="in"><h3>Hydroponic greywater reuse system</h3><p class="meta">Group Design Project · team of six</p><p>Greywater can save up to 50 L per household per day, but contamination worries hold people back. We compared three concepts with SWOT; I owned the final solution and the pump and pipe selection.</p><p class="out">A whole-house system with sedimentation, bio-sand and UV filtration feeding hydroponics, monitored by IoT sensors.</p><ul class="chips"><li>SWOT</li><li>Pump selection</li><li>Pipe selection</li><li>IoT sensors</li></ul></div></article>
+    <article class="card"><div class="bar hot"><i class="x"></i><span>06_magnet_pedal</span></div><div class="pic cover"><img src="img/magnet-housing.jpg" alt="Fusion 360 model of the magnet housing"></div><div class="in"><h3>Electropermanent-magnet pedal for a smart bike</h3><p class="meta">Year 4 group project · <span class="status">In progress</span></p><p>A working prototype pedal using an electropermanent magnet, with cadence sensing built in. I'm developing the CAD and designing the housing that integrates the magnet.</p><p class="out">Currently finalising the selection of the electropermanent magnet.</p><ul class="chips"><li>Prototyping</li><li>Mechatronics</li><li>Cadence sensing</li><li>Fusion 360</li></ul></div></article>
+    <article class="card"><div class="bar"><i class="x"></i><span>07_heating_cfd</span></div><div class="pic"><img src="img/cfd-temps.jpg" alt="Graph of occupied zone temperature over time for radiator versus underfloor heating"></div><div class="in"><h3>Radiator vs underfloor heating CFD</h3><p class="meta">Computational Mechanics</p><p>Compared a wall radiator with underfloor heating, both at 53 kW, in a sealed 20 × 8 × 5 m room, using transient ANSYS Fluent, SpaceClaim geometry and a grid independence study from 82k to 1.2M elements.</p><p class="out">Underfloor heating hit 18 °C in about 230 s against 1,650 s for the radiator, so it wins with thermostat control.</p><ul class="chips"><li>ANSYS Fluent</li><li>SpaceClaim</li><li>Transient CFD</li><li>Mesh study</li></ul></div></article>
+    <article class="card"><div class="bar cool"><i class="x"></i><span>imeche_rapido</span></div><div class="pic cover dk"><img src="img/imeche-rapido.jpg" alt="CAD model of the Rapido vehicle showing gear train, battery holder, wheels and switch"></div><div class="in"><h3>IMechE Challenge: "Rapido"</h3><p class="meta">First year · IMechE Design Challenge · team of five</p><p><b>My role:</b> I designed the CAD model, the stopping mechanism and the circuit.</p><p>A vehicle powered by two AA batteries (3 V) that drives forward, reverses when it hits a wall and stops near its starting point. We cut an RS 917D multi-ratio gearbox from four gears to three for more speed, and wired a DPDT switch to reverse the motor's polarity on contact.</p><p class="out">A 256:1 gear train lifts a rod over a lever switch, cutting the circuit on the return run so the car stops near where it started.</p><ul class="chips"><li>Gear trains</li><li>DPDT circuit</li><li>CAD</li><li>Bill of materials</li></ul><a class="poster-link" href="img/imeche-poster.jpg">View the full poster</a></div></article>
+    <article class="card wide"><div class="bar hot"><i class="x"></i><span>09_boarding_twin</span></div><div class="pic"><img src="img/boarding-heatmap.jpg" alt="Witness Horizon heat map of passenger delay at each seat and in the aisle"></div><div class="in"><h3>Aircraft boarding digital twin</h3><p class="meta">Systems Engineering for Industry · <span class="status">In progress</span></p><p>How do passenger compliance levels change boarding time across different strategies? I built a discrete-event digital twin of boarding in Witness Horizon, comparing three strategies.</p><p class="out">Delay builds towards the back: front rows mostly wait under 15 s, while rows 16–25 often wait over 70 s.</p><ul class="chips"><li>Witness Horizon</li><li>Discrete-event simulation</li><li>Digital twin</li></ul></div></article>
+    <article class="card"><div class="bar"><i class="x"></i><span>08_lab_work</span></div><div class="pic"><img src="img/mode-shapes.jpg" alt="First three mode shapes of a cantilever beam"></div><div class="in"><h3>Lab work: vibration and fluids</h3><p class="meta">Engineering Dynamics and Engineering Fluids</p><p>Measured cantilever natural frequencies with an accelerometer and LabVIEW, found damping by log decrement in MATLAB, and checked against Euler–Bernoulli theory and SolidWorks FEA.</p><p class="out">Tested venturi, orifice and rotameter flow meters and a centrifugal pump, then designed a pump network with NPSH checks against cavitation.</p><ul class="chips"><li>LabVIEW</li><li>MATLAB</li><li>SolidWorks</li></ul></div></article>
+    <article class="card wide prod"><div class="bar"><i class="x"></i><span>10_production_line</span></div><div class="split"><div class="pic"><img src="img/line-balance.jpg" alt="Line balance across five workstations on two parallel tracks"></div><div class="in"><h3>Fire extinguisher production line</h3><p class="meta">Business and Operations Management · with Umair Khan</p><p>Planned a dry-powder fire extinguisher line from 9,547 units of forecast demand: two parallel tracks, five workstations and six workers.</p><div class="minis"><div><b>1.672 min</b><span>Takt time per unit</span></div><div><b>79.97%</b><span>OEE, against an 85% world-class target</span></div><div><b>3,064</b><span>Units to break even, within 13 working days</span></div><div><b>£40,853</b><span>Net profit over the planning period</span></div></div><ul class="chips"><li>Line balancing</li><li>OEE</li><li>Break-even analysis</li></ul></div></div></article>
+  </div>
+  </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap win">
+  <div class="bar"><i class="x"></i><span>system_info</span></div>
+  <div class="body">
+  <div class="sec-head"><h2>Skills and tools</h2><p>What I use, grouped by the kind of problem it solves.</p></div>
+  <table class="sk">
+    <thead><tr><th>Area</th><th>Tools and methods</th><th>Where I've used them</th></tr></thead>
+    <tbody>
+      <tr><td>CFD</td><td>ANSYS Fluent, SpaceClaim, mesh independence studies</td><td>Nozzle study (35 cases); heating CFD</td></tr>
+      <tr><td>FEA and structures</td><td>Fusion 360 thermal-structural, SolidWorks FEA, shaft and bearing calculations</td><td>Nozzle FEA; beam vibration; roundabout drive</td></tr>
+      <tr><td>CAD and drawings</td><td>Fusion 360, SolidWorks, GA and part drawings</td><td>Bike pedal, meat cutter, greywater system</td></tr>
+      <tr><td>Analysis and code</td><td>MATLAB, LabVIEW, Minitab, Python</td><td>1D isentropic model; lab data; rib study</td></tr>
+      <tr><td>Systems and operations</td><td>Witness Horizon, line balancing, OEE, ProjectLibre</td><td>Boarding twin; production line; project planning</td></tr>
+      <tr><td>Design methods</td><td>House of Quality, Ashby charts, SWOT, LCA</td><td>Meat cutter, greywater, roundabout, wing rib</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section class="band" id="beyond"><div class="wrap win space-win">
+  <div class="bar space-bar"><i class="x"></i><span>deep_space.exe</span></div>
+  <div class="body space">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="horizon" aria-hidden="true"></div>
+    <svg class="planet" viewBox="0 0 240 240" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#2a1640"/><stop offset=".6" stop-color="#120a22"/><stop offset="1" stop-color="#05050a"/></radialGradient><clipPath id="pc"><circle cx="120" cy="120" r="62"/></clipPath></defs><ellipse cx="120" cy="124" rx="112" ry="26" fill="none" stroke="#00d1e8" stroke-width="2.5" opacity=".55" transform="rotate(-16 120 120)"/><circle cx="120" cy="120" r="62" fill="url(#pl)" stroke="#ff1f8e" stroke-width="2.5"/><g clip-path="url(#pc)" stroke="#ff1f8e" stroke-width="1.2" opacity=".45"><path d="M40 96h160M40 112h160M40 128h160M40 144h160"/></g><path d="M10 155 A112 26 -16 0 0 230 93" fill="none" stroke="#00d1e8" stroke-width="2.5" transform="rotate(0)" opacity=".95"/></svg>
+    <div class="space-in">
+      <div class="line">kaif@observatory:~$ <b>launch --outreach</b></div>
+      <h2>Bringing space to people</h2>
+      <p class="sp-lede">I founded the MMU Astronomy Society and volunteer at public stargazing nights: talks, freshers' fairs, dark-sky trips and telescopes pointed at whatever is up.</p>
+      <div class="sp-cards">
+        <article><span class="k">70+ attendees per event</span><h3>Founder and President, MMU Astronomy Society</h3><p>Founded and grew a new society. I deliver astrophysics lectures made accessible to non-STEM students, with 6,000–11,000 social reach.</p></article>
+        <article><span class="k">Public outreach</span><h3>Volunteer, Heaton Park Astronomy Society</h3><p>I operate telescopes at public stargazing events and explain astronomy and space science to visitors.</p></article>
+      </div>
+      <div class="sp-photos">
+        <figure><img src="img/lecture.jpg" alt="Packed lecture room at an Astronomy Society talk"><figcaption>// society talk</figcaption></figure>
+        <figure><img src="img/telescope.jpg" alt="Telescope under red light on a dark-sky trip"><figcaption>// dark-sky trip</figcaption></figure>
+        <figure><img src="img/dark-sky.jpg" alt="Observers on a hilltop at dusk"><figcaption>// observing at dusk</figcaption></figure>
+      </div>
+      <h3 class="sp-h">Through the eyepiece <span>astrophotography from my own sessions</span></h3>
+      <div class="strip" tabindex="0" aria-label="Astrophotography gallery">
+        <figure><img src="img/moon.jpg" alt="The Moon"><figcaption>THE MOON</figcaption></figure>
+        <figure><img src="img/craters.jpg" alt="Craters along the lunar terminator"><figcaption>TERMINATOR CRATERS</figcaption></figure>
+        <figure><img src="img/jupiter.jpg" alt="Jupiter with one of its moons"><figcaption>JUPITER + MOON</figcaption></figure>
+        <figure><img src="img/eclipse.jpg" alt="Partial solar eclipse"><figcaption>PARTIAL SOLAR ECLIPSE</figcaption></figure>
+        <figure><img src="img/aurora.jpg" alt="Aurora in the night sky"><figcaption>AURORA</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap win">
+  <div class="bar"><i class="x"></i><span>other_ventures</span></div>
+  <div class="body">
+  <div class="sec-head"><h2>Leadership and enterprise</h2><p>Building teams and running something of my own alongside the degree.</p></div>
+  <div class="lead">
+    <article><span class="k">100+ attendees per event</span><h3>Growth Team, MMU Entrepreneurs Society</h3><p>One of a 30-member team securing partnerships with Anna Bank, Accelerate Me and Chambers of Commerce.</p></article>
+    <article><span class="k">Self-employed</span><h3>Founder, electronics repair venture</h3><p>I run a small business repairing and selling electronics: hands-on fault finding with real customers.</p></article>
+  </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap win">
+  <div class="bar"><i class="x"></i><span>garage</span></div>
+  <div class="body cars">
+    <div><h2>Hands-on with cars</h2><p style="margin-top:12px">Outside the lab I work on cars myself: diagnosing faults, stripping front ends for repairs and fitting upgrades like a front splitter. It keeps the theory grounded in real hardware.</p><ul class="chips" style="margin-top:8px"><li>Fault finding</li><li>Repairs</li><li>Modifications</li></ul></div>
+    <figure><img src="img/splitter.jpg" alt="Car with front bumper off, ready for a front splitter to be fitted"><figcaption>Fitting a front splitter</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap win">
+  <div class="bar hot"><i class="x"></i><span>contact.sh</span></div>
+  <div class="body crt term">
+    <div class="line">kaif@mmu:~$ <b>./hire --year 2027</b></div>
+    <h2>Let's talk about 2027</h2>
+    <p>I'm open to 2027 graduate roles in propulsion, aerospace, automotive and simulation engineering. I'd be glad to walk you through any of these projects.</p>
+    <ul class="links">
+      <li><span>Email</span><a href="mailto:kaifasghar759@gmail.com">kaifasghar759@gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mohammad-k4if">linkedin.com/in/mohammad-k4if</a></li>
+      <li><span>Based in</span><strong>Manchester, UK</strong></li>
+    </ul>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Mohammad Kaif</span><span>MEng Mechanical Engineering · Manchester Metropolitan University</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ck=$('clock');
+const tick=()=>{try{ck.textContent='Manchester '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'})}catch(e){}};
+tick();setInterval(tick,30000);
+const s=$('noz'),alt=$('alt');
+const G=1.22,PC=7e6,ARF=8.59,HMAX=30,PEF=101929;
+const isa=h=>{const m=h*1000;if(m<=11000)return 101325*Math.pow(1-2.25577e-5*m,5.25588);if(m<=20000)return 22632.06*Math.exp(-1.57688e-4*(m-11000));return 5474.89*Math.pow(216.65/(216.65+0.001*(m-20000)),34.1632)};
+const mach=pa=>Math.sqrt(2/(G-1)*(Math.pow(PC/pa,(G-1)/G)-1));
+const area=M=>(1/M)*Math.pow((2/(G+1))*(1+(G-1)/2*M*M),(G+1)/(2*(G-1)));
+const ARMAX=area(mach(isa(HMAX)));
+const o={a:$('altOut'),pa:$('rPa'),ar:$('rAr'),me:$('rMe'),st:$('rSt')};
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const h=+alt.value,pa=isa(h),M=mach(pa),AR=area(M);
+  const cy=H/2,maxR=H*0.43,rt=maxR/Math.sqrt(ARMAX);
+  const re=rt*Math.sqrt(AR),ref=rt*Math.sqrt(ARF);
+  const nar=W<520;
+  const x0=W*0.03,xc=W*(nar?0.12:0.1),xt=W*(nar?0.2:0.18),xe=W*(nar?0.72:0.68),rc=Math.max(rt*2.6,H*0.07);
+  const bell=(r1,n=48)=>{const p=[];for(let i=0;i<=n;i++){const t=i/n;p.push([xt+(xe-xt)*t,rt+(r1-rt)*(1-Math.pow(1-t,2.3))])}return p};
+  const conv=[];for(let i=0;i<=16;i++){const t=i/16;conv.push([xc+(xt-xc)*t,rt+(rc-rt)*(0.5+0.5*Math.cos(Math.PI*t))])}
+  const wall=[[x0,rc],...conv,...bell(re).slice(1)];
+  const ln=(p,sg)=>p.map(([x,r])=>`${x.toFixed(1)},${(cy+sg*r).toFixed(1)}`).join(' ');
+  const fixed=[...conv,...bell(ref).slice(1)];
+  const L=W-xe;
+  const plume=`M${xe},${cy-re} C${xe+L*0.4},${cy-re} ${xe+L*0.7},${cy-re*0.96} ${W},${cy-re*0.9} L${W},${cy+re*0.9} C${xe+L*0.7},${cy+re*0.96} ${xe+L*0.4},${cy+re} ${xe},${cy+re}Z`;
+  const fs=nar?13:15,dx=xe+(nar?8:14);
+  s.innerHTML=`<defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#00d1e8" stop-opacity=".55"/><stop offset=".6" stop-color="#ff1f8e" stop-opacity=".3"/><stop offset="1" stop-color="#ff1f8e" stop-opacity="0"/></linearGradient><pattern id="gr" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#14232b" stroke-width="1"/></pattern><filter id="gl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect width="${W}" height="${H}" fill="url(#gr)"/>
+  <line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="#3a5a63" stroke-dasharray="14 4 3 4"/>
+  <path d="${plume}" fill="url(#pg)"/>
+  <g filter="url(#gl)"><polyline points="${ln(wall,-1)}" fill="none" stroke="#00d1e8" stroke-width="3"/><polyline points="${ln(wall,1)}" fill="none" stroke="#00d1e8" stroke-width="3"/></g>
+  <polyline points="${ln(fixed,-1)}" fill="none" stroke="#ff1f8e" stroke-width="2" stroke-dasharray="6 5"/><polyline points="${ln(fixed,1)}" fill="none" stroke="#ff1f8e" stroke-width="2" stroke-dasharray="6 5"/>
+  <g font-family="IBM Plex Mono,monospace" font-size="${fs}" fill="#d9fbff">
+   <line x1="${xt}" y1="${cy+rt+8}" x2="${xt}" y2="${cy+rt+24}" stroke="#d9fbff"/>
+   <text x="${xt}" y="${cy+rt+26+fs}" text-anchor="middle">THROAT</text>
+   <line x1="${dx}" y1="${cy-re}" x2="${dx}" y2="${cy+re}" stroke="#ff1f8e" stroke-width="1.5"/>
+   <text x="${dx+8}" y="${Math.max(fs+6,cy-re-8)}" fill="#ff1f8e">EXIT ⌀ ${Math.sqrt(AR).toFixed(1)}× THROAT</text>
+   <text x="12" y="${fs+8}" fill="#7d9499">ALT ${(h%1?h.toFixed(1):h)} KM</text>
+  </g>`;
+  o.a.textContent=(h%1?h.toFixed(1):h)+' km';
+  o.pa.textContent=pa>=10000?(pa/1000).toFixed(1)+' kPa':(pa/1000).toFixed(2)+' kPa';
+  o.ar.textContent=AR.toFixed(1);
+  o.me.textContent=M.toFixed(2);
+  const r=PEF/pa;o.st.textContent=r<1.05?'≈ 1, ideal':r.toFixed(1)+'×';
+  alt.style.setProperty('--p',(h/HMAX*100)+'%');
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+alt.addEventListener('input',draw);
+draw();
+const cv=document.getElementById('stars');
+if(cv){const cx=cv.getContext('2d');let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const paint=()=>{const r=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,W,H);seed=7;
+const n=Math.round(W*H/2200);for(let i=0;i<n;i++){const x=rnd()*W,y=rnd()*H*0.85,z=rnd();const c=z>0.94?'#ff1f8e':z>0.88?'#00d1e8':'#ffffff';cx.globalAlpha=0.35+rnd()*0.65;cx.fillStyle=c;const sz=z>0.97?2:1;cx.fillRect(Math.round(x),Math.round(y),sz,sz);if(z>0.985){cx.globalAlpha=0.5;cx.fillRect(Math.round(x)-2,Math.round(y),5,1);cx.fillRect(Math.round(x),Math.round(y)-2,1,5)}}cx.globalAlpha=1};
+const sro=new ResizeObserver(paint);sro.observe(cv);paint()}
+}
+</script>
+</body>
+</html>
